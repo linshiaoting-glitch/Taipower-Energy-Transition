@@ -12,7 +12,7 @@ Select **Research** in the workspace switcher. The original seven tabs and cost-
 | 氣候情境 / TCFD | 比較單次停供損失與年度碳成本 / Compare event losses and annual carbon exposure separately |
 | 蒙地卡羅 / Monte Carlo | 固定種子重現分位數及門檻分析 / Reproduce percentiles and threshold estimates by seed |
 | 參考文獻 / APA 7 | 來源連結與頁碼、章節或文章編號 / Links with page, section or article locators |
-| 資料查證 / Verification | 原始值、參照值、展示值與篩選下載 / Export filtered original, reference and displayed values |
+| 資料查證 / Verification | 原值、查核值、頁碼與篩選下載 / Export original and reviewed values with pages |
 
 ## 執行 / Run
 
@@ -24,9 +24,23 @@ python -m streamlit run app.py
 
 ## 資料界限 / Data boundaries
 
-原始 CSV 和 Excel 保留為草稿。2022–2024 的範疇一展示值依台電報告 PDF 第 78 頁調整，2022–2023 為已四捨五入的氣體分項加總。空白代表缺值。2025 發購電分項較淨額多 100 GWh，原因待查。
+[Excel 查核表](Taipower_Master.xlsx) · [CSV 逐筆資料](Taipower_Data.csv) · [台電歷年永續報告書 / Taipower reports](https://service.taipower.com.tw/csr/report-download/csr)
 
-The app reads Taipower_Data.csv. Taipower_Master.xlsx and prior Lab drafts are unchanged snapshots. The 2022–24 Scope 1 display uses all listed gases in place of CO₂ alone. The first two totals are derived from rounded components. Blank cells remain missing. 2025 supply components exceed the reported net by 100 GWh. The chart uses their sum for shares.
+2021–2025 共 38 項指標、190 筆。原待查 38 筆中 34 筆相符、4 筆修正。原缺 134 筆補入 117 筆。範疇二兩種方法各缺 5 年、範疇三缺 5 年、反貪宣導缺 2021–2022 年。缺值列列出查閱章節，不以零替代。
+
+Of 190 rows, 173 contain values. Of the 38 pending rows, 34 matched and four changed. We filled 117 of 134 gaps. Missing rows document sections checked for Scope 2 by method, Scope 3 totals and early anti-corruption participation.
+
+Excel 的 Audit 工作表與 CSV 採 PDF 檢視器頁碼。依 prior_review 篩選原狀態，original_value 為原值，value 為本次採用值，note 記錄換算與限制。百分比存為小數。
+
+Use the Audit sheet or filter the CSV by prior_review. Compare original_value with value and see note for conversions. Pages follow the PDF viewer. Percentages are fractions.
+
+- 2022 範疇一採當年報告 PDF p. 46 的 9,848 萬噸。2024 報告 p. 78 分項加總為 9,846 萬噸。 / The stated total takes precedence over rounded gas components.
+- 2022 睦鄰捐助依 PDF pp. 12, 99, 118 原文換算，金額異常，標記 unit_check。 / Confirm the 2022 donation unit before using it in trend analysis.
+- 2021–22 稅後損益採台電 114 年院核預算書 PDF p. 90 所列審定數。2023–25 財務取 2025 報告 p. 20。 / Net income uses final accounts through 2024 and CPA figures for 2025.
+- SAIDI、SAIFI 依 2023 報告 p. 60 和 2025 報告 p. 71 的實績，2021–22 排除特定重大事故。 / Inclusive figures for those two years are in the notes.
+- 2025 友善降載採 p. 90 分項 1,764 次。另有自主降載 49 次。 / Friendly reductions exclude 49 voluntary events.
+- 2025 公用售電係數採[能源署公告 PDF p. 1](https://www.moeaea.gov.tw/ecw/populace/content/wHandMenuFile.ashx?file_id=17083&menu_id=27028#page=1)。 / The public utility factor comes from the Energy Administration.
+- 2022、2025 年發電加購電各超過淨額 100 GWh。 / Supply shares use component sums. See the rounding note in the 2025 report on PDF p. 69.
 
 所有情境參數為示例。模擬假定事件已發生，不估計年發生率。三項輸入各自獨立，單次損失不可與年度成本直接相加。
 

@@ -44,6 +44,8 @@ def disp(unit):
 def fmt(v, unit):
     f, u = disp(unit)
     x = v / f
+    if unit in ("kgCO2e/kWh","minutes","times"):
+        return f"{x:.3f} {u}"
     s = f"{x:,.2f}" if abs(x) < 10 else f"{x:,.1f}" if abs(x) < 1000 else f"{x:,.0f}"
     return f"{s} %" if u == "%" else f"{s} {u}"
 
@@ -65,10 +67,7 @@ st.markdown(
 
 st.title("⚡ 台電能源轉型 · Taipower Energy Transition")
 st.markdown('<div class="sub">Version 3.0 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
-st.warning("暫定歷史資料，尚未獨立查證 · Provisional historical inputs; not independently verified. "
-           "空白代表缺值，不是零 · Blank values are missing, not zero.", icon="⚠️")
-
-st.caption("範疇一 2022–2024 已按多氣體口徑調整，見研究專區的資料查證。 / See Research → Verification for Scope 1 adjustments.")
+st.caption("逐年來源請見研究專區 → 資料查證。空白代表缺值。 / Research → Verification lists PDF pages. Blanks indicate missing data.")
 if st.radio("工作區 / Workspace", ["儀表板 Dashboard","研究專區 Research"], horizontal=True, key="workspace").endswith("Research"):
     research.render(audit)
     st.stop()
@@ -96,8 +95,12 @@ with tab_kpi:
     f, u = disp(unit)
     have = a.dropna(subset=["value"])
 
+    if kpi == "Community donations":
+        st.warning("2022 年原文約 104,527 萬元，單位待確認。 / 2022 is an outlier. Verify the reported unit before comparisons.")
+    if kpi in ("SAIDI", "SAIFI"):
+        st.caption("2021、2022 年排除指定重大事故，含事故數值見查證頁。 / Selected major outages excluded in 2021–22. See audit notes for inclusive values.")
     if have.empty:
-        st.info(f"**{kpi}** 2021–2025 尚無資料 · No data collected yet. 列入資料蒐集計畫 · On the collection plan.")
+        st.info(f"**{kpi}** 2021–2025 未查得同口徑數值 · No comparable values found.")
     else:
         last, first = have.iloc[-1], have.iloc[0]
         m1, m2, m3 = st.columns(3)
@@ -114,7 +117,7 @@ with tab_kpi:
         a["shown"] = a.value / f
         a["year_s"] = a.year.astype(str)
         a["value_txt"] = [fmt(v, unit) if pd.notna(v) else "缺值 missing" for v in a.value]
-        yfmt = ".1f" if u == "%" else ",.2~f"
+        yfmt = ".3f" if unit in ("kgCO2e/kWh", "minutes", "times") else ",.2~f"
         x = alt.X("year_s:O", title=None, sort=[str(y) for y in YEARS], scale=alt.Scale(domain=[str(y) for y in YEARS]),
                   axis=alt.Axis(labelAngle=0))
         y = alt.Y("shown:Q", title=u, scale=alt.Scale(zero=False, padding=24), axis=alt.Axis(format=yfmt, tickCount=5))
@@ -137,9 +140,9 @@ with tab_kpi:
                         unsafe_allow_html=True)
 
     with st.expander("資料表與來源 · Data table & sources"):
-        st.dataframe(a[["year", "kpi", "unit", "value", "status", "source"]], hide_index=True, width="stretch",
+        st.dataframe(a[["year", "kpi", "unit", "value", "status", "locator", "source", "note"]], hide_index=True, width="stretch",
                      column_config={"year": st.column_config.NumberColumn("Year", format="%d"),
-                                    "source": st.column_config.TextColumn("Source", width="large")})
+                                    "source": st.column_config.LinkColumn("原文 Source", display_text="PDF ↗")})
 
 # ================= Supply mix =================
 with tab_mix:
@@ -172,7 +175,7 @@ with tab_mix:
         .mark_text(color="white", fontSize=12, fontWeight="bold") \
         .encode(y=alt.Y("year_s:O", sort="descending"), x="mid:Q", text="seg:N")
     st.altair_chart(style(bars + txt), width="stretch")
-    st.markdown('<div class="note">2021–2022 缺值。2025 分項合計較淨發購電多 100 GWh，占比採分項合計。 · 2021–22 missing. In 2025 components exceed net supply by 100 GWh. Shares use their sum.</div>',
+    st.markdown('<div class="note">2022、2025 年分項合計各較淨發購電多 100 GWh。占比採分項合計。 · Shares use component sums, which exceed net supply by 100 GWh in both 2022 and 2025.</div>',
                 unsafe_allow_html=True)
 
 # ================= Scenario =================
@@ -192,7 +195,7 @@ with tab_scn:
 
     both = pd.concat([hist, proj])
     both["txt"] = both.mt.map(lambda v: f"{v:,.2f} Mt")
-    XS = alt.Scale(domain=[2021.7, 2030.6], nice=False, zero=False)
+    XS = alt.Scale(domain=[2020.6, 2030.6], nice=False, zero=False)
     xq = alt.X("year:Q", title=None, axis=alt.Axis(format="d", tickMinStep=1), scale=XS)
     yq = alt.Y("mt:Q", title="MtCO2e", scale=alt.Scale(zero=False, padding=28))
     band = alt.Chart(pd.DataFrame({"x0": [2025], "x1": [2030.6]})).mark_rect(color="#f1f5fb").encode(
@@ -209,9 +212,9 @@ with tab_scn:
     endlbl = alt.Chart(proj.tail(1).assign(t=f"{end:,.2f} Mt")).mark_text(
         align="left", dx=8, color=INK, fontWeight="bold", fontSize=12).encode(x=alt.X("year:Q", scale=XS), y="mt:Q", text="t:N")
     st.altair_chart(style(band + band_lbl + lines + dots + endlbl), width="stretch")
-    st.markdown('<div class="note">範疇一排放，以 2025 暫定值為基準按固定年減率推估；非預測，亦非官方目標 · '
-                'Scope 1 projected at a constant annual rate from the provisional 2025 value — illustrative, not a forecast '
-                'or an official target. 2021 為缺值 · 2021 missing.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="note">範疇一排放，以 2025 報告值為基準按固定年減率推估；非預測，亦非官方目標 · '
+                'Scope 1 projected at a constant annual rate from the reported 2025 value — illustrative, not a forecast '
+                'or an official target. </div>', unsafe_allow_html=True)
 
 # ================= Coverage =================
 with tab_cov:
@@ -263,7 +266,7 @@ with tab_policy:
     selected = st.selectbox("Evaluation question / 選擇評估問題", [q[0] for q in questions])
     q = next(q for q in questions if q[0] == selected)
     st.write("**Evidence gap / 待補證據:** " + q[5])
-    evidence = d[d.kpi.str.startswith(q[4])][["year","kpi","unit","value","status","source"]]
+    evidence = d[d.kpi.str.startswith(q[4])][["year","kpi","unit","value","status","locator","source","note"]]
     st.caption("Related historical indicators or proxies only; not causal evaluation results. / 相關歷史指標或代理指標，非因果評估結果。")
     st.dataframe(evidence, hide_index=True, width="stretch")
     st.divider()
@@ -359,14 +362,14 @@ with tab_risk:
         c.metric("Illustrative priority / 示意優先分數",likelihood_f*severity_f)
     st.caption("Scores are user assumptions, not measured risk probabilities or financial materiality. / 評分為使用者假設，非實測風險機率或財務重大性。")
     with st.expander("Related historical evidence / 相關歷史資料"):
-        st.dataframe(d[d.kpi.str.startswith(prefixes)][["year","kpi","unit","value","status","source"]],hide_index=True,width="stretch")
-        st.caption("Related indicators are provisional; site-level exposure, financial impacts and biodiversity data remain unverified. / 相關指標為暫定值，場址暴露、財務衝擊及生物多樣性資料尚待核實。")
+        st.dataframe(d[d.kpi.str.startswith(prefixes)][["year","kpi","unit","value","status","locator","source","note"]],hide_index=True,width="stretch")
+        st.caption("Site-level exposure, financial impacts and biodiversity data remain unverified. / 場址暴露、財務衝擊及生物多樣性資料尚待核實。")
     st.download_button("Download framework register / 下載評估架構",register.to_csv(index=False).encode("utf-8-sig"),framework.lower()+"_register.csv","text/csv")
 
 with tab_carbon:
     st.header("碳盤查 / Carbon inventory")
     carbon=d[d.kpi.str.startswith(("Scope 1","Scope 2","Scope 3"))]
-    st.dataframe(carbon[["year","kpi","unit","value","status","source"]],hide_index=True)
+    st.dataframe(carbon[["year","kpi","unit","value","status","locator","source","note"]],hide_index=True)
     st.download_button("下載資料 / Download inventory",carbon.to_csv(index=False).encode("utf-8-sig"),"carbon_inventory.csv","text/csv")
     st.caption("Do not sum alternative Scope 2 accounting methods or treat missing Scope 3 as zero. / 不重複加總範疇二替代方法，範疇三缺值不視為零。")
 

@@ -46,45 +46,12 @@ def cite(*ids):
 def csv(df, name):
     st.download_button("下載 CSV / Download CSV", df.to_csv(index=False).encode("utf-8-sig"), name+".csv", "text/csv", key="file_"+name)
 
-GASES = {2022:[9775,25,31,12,3,0,0], 2023:[9286,27,26,8,1,0,0], 2024:[9085,25,25,7,3,0,0]}
-# Raw CSV units, selected cross-checks from the outputs section.
-OUTPUTS = {"Scope 1 emissions":88480000, "System line loss rate":.0319,
-           "Own generation":168100, "Purchased power":84400,
-           "Net generated and purchased power":252400, "Equipment utilization":.712,
-           "PM intensity":6, "SOx intensity":54, "NOx intensity":150,
-           "New employees":2328, "Training attendance":127503, "Research reports":215,
-           "Customer satisfaction":96.4, "Net income":74600, "Revenue":951600}
-
 def reconcile(raw):
-    view = raw.copy()
-    audit = raw[["year","kpi","unit","value","source","status"]].copy()
-    audit["reference_value"] = float("nan")
-    audit["review"] = "待核對 / Pending"
-    audit.loc[raw.value.isna(),"review"] = "缺值 / Missing"
-    audit["locator"] = ""
-    audit["reference_url"] = ""
-    for i,row in raw.iterrows():
-        if row.year in GASES and row.label == "Scope 1 emissions":
-            val, ref = sum(GASES[row.year])*10000, "R"
-        elif row.year == 2025 and row.label in OUTPUTS:
-            val, ref = OUTPUTS[row.label], "A"
-        else:
-            continue
-        audit.loc[i,["reference_value","locator","reference_url"]] = [val,SOURCES[ref][2],SOURCES[ref][1]]
-        if pd.isna(row.value):
-            continue
-        same = abs(row.value-val)<1e-8
-        audit.at[i,"review"] = "相符 / Match" if same else "差異 / Difference"
-        if ref=="R" and row.value == GASES[row.year][0]*10000:
-            view.at[i,"value"] = val
-            view.at[i,"source"] = SOURCES[ref][1]
-            view.at[i,"status"] = "各氣體加總 / Sum of rounded gases" if row.year<2024 else "直接排放 / Reported direct"
-        elif same:
-            view.at[i,"source"] = SOURCES[ref][1]
-            view.at[i,"status"] = "來源數字相符 / Source match"
-    audit["display_value"] = view.value
-    audit["display_status"] = view.status
-    return view,audit
+    """Use the same page-reviewed values in the CSV, workbook and charts."""
+    fields = ["year", "kpi", "unit", "original_value", "value", "prior_review",
+              "review", "status", "locator", "source", "note"]
+    return raw.copy(), raw[fields].copy()
+
 
 def literature(refs=False):
     st.subheader("參考文獻 / APA 7 references" if refs else "文獻回顧 / Literature review")
@@ -201,13 +168,14 @@ def scenario(mc):
 
 def verification(audit):
     st.subheader("資料查證 / Data verification")
-    st.write("2022–2024 原始範疇一欄位只計 CO₂。新版以報告各氣體的萬公噸 CO₂e 數值加總後乘 10,000。2024 年另以報告直接排放總量核對。 / The original series used CO₂ alone. The display sums rounded gas components and converts to tonnes. The 2024 total also matches the report narrative.")
-    cite("R","A")
-    gases=pd.DataFrame.from_dict(GASES,orient="index",columns=["CO₂","CH₄","N₂O","SF₆","HFC","PFCs","NF₃"])
-    gases["總計 / Total"]=gases.sum(axis=1)
-    st.dataframe(gases)
-    st.caption("單位為萬公噸 CO₂e。2025 網頁發電加購電比淨發購電多 100 GWh，差異原因待查。發購電圖以分項合計為分母。 / Units above are 10,000 tCO₂e. 2025 supply components exceed the reported net total by 100 GWh. Shares use the component sum.")
-    a,b=st.columns(2)
+    st.write("每列對應一項指標及一年。原文連結使用 PDF 檢視器頁次。 / Each row links one KPI-year to a PDF page.")
+    cols = st.columns(3)
+    cols[0].metric("有值 / Available", f"{audit.value.count()} / {len(audit)}")
+    cols[1].metric("補入 / Filled", int((audit.original_value.isna() & audit.value.notna()).sum()))
+    cols[2].metric("缺值 / Missing", int(audit.value.isna().sum()))
+    st.caption("範疇一優先採總量。2022 年睦鄰捐助沿用原文，單位待確認。 / Scope 1 uses reported totals. The 2022 donation unit needs confirmation.")
+    a,b,c=st.columns(3)
+    prior=c.selectbox("原狀態 / Prior",["全部 All"]+sorted(audit.prior_review.unique()))
     year=a.selectbox("年 / Year",["全部 All"]+sorted(audit.year.unique().tolist()))
     state=b.selectbox("狀態 / Review",["全部 All"]+sorted(audit.review.unique().tolist()))
     rows=audit.copy()
@@ -215,8 +183,10 @@ def verification(audit):
         rows=rows[rows.year==year]
     if state!="全部 All":
         rows=rows[rows.review==state]
-    st.caption("相符僅表示數字與換算單位一致。待核對列保留草稿來源。 / Match covers numeric agreement after conversion. Pending rows retain draft links.")
-    st.dataframe(rows[["year","kpi","review","unit","value","reference_value","display_value","locator","reference_url","source"]],hide_index=True,column_config={"reference_url":st.column_config.LinkColumn("原文 / Source")})
+    if prior!="全部 All":
+        rows=rows[rows.prior_review==prior]
+    st.caption("缺值列的連結指向已查閱的章節。 / Missing rows link to sections checked.")
+    st.dataframe(rows,hide_index=True,column_config={"source":st.column_config.LinkColumn("原文 / Source",display_text="PDF ↗")})
     csv(rows,"evidence_audit")
 
 PAGES=["文獻回顧 Literature","研究方法 Methods","林口案例 Linkou","氣候情境 TCFD","蒙地卡羅 Monte Carlo","參考文獻 APA 7","資料查證 Verification"]
