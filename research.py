@@ -175,7 +175,7 @@ def verification(audit):
     cols[2].metric("缺值 / Missing", int(audit.value.isna().sum()))
     cols[3].metric("替代指標 / Replacement KPIs", audit.loc[audit.status.eq("proxy"),"kpi"].nunique())
     st.caption("替代指標涵蓋五年，原序列保留於 Excel 的 Previous KPIs。 / Five-year replacements are separate from the archived series.")
-    st.warning("2022 睦鄰捐助暫採英文正文約 104,527,000 元，與中文報告相差十倍。 / Conflicting 2022 figures. See Donation 2022 for the comparison.")
+    st.caption("睦鄰捐助以案件數衡量，2023–25 年為約數。 / Community support is measured in cases. Counts for 2023–25 are approximate.")
     a,b,c=st.columns(3)
     prior=c.selectbox("原狀態 / Prior",["全部 All"]+sorted(audit.prior_review.unique()))
     year=a.selectbox("年 / Year",["全部 All"]+sorted(audit.year.unique().tolist()))

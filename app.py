@@ -23,7 +23,7 @@ GROUPS = {
     "能源 Energy": ["Private thermal", "Net generated", "Purchased power", "Own generation", "Renewable", "System capacity",
                    "Own capacity", "Equipment utilization", "System line loss rate"],
     "環境 Environment": ["Thermal wastewater", "Coal ash", "PM intensity", "SOx intensity", "NOx intensity"],
-    "社會 Social": ["Employees", "New employees", "Training attendance", "Safety training", "Community donations",
+    "社會 Social": ["Employees", "New employees", "Training attendance", "Safety training", "Community donation cases",
                    "Public welfare", "Customer satisfaction", "Customers"],
     "治理 Governance": ["Government ownership", "Employee indictment"],
     "電網 Grid": ["Smart meter", "Demand response", "Friendly load", "SAIDI", "SAIFI", "Research reports"],
@@ -41,7 +41,14 @@ SCALE = {"tCO2e": (1e6, "MtCO2e"), "NTD million": (1e3, "NTD billion"), "NTD": (
          "households": (1e6, "million households"), "%": (0.01, "%")}
 def disp(unit):
     return SCALE.get(unit, (1, unit))
+def shown_value(v, unit, status):
+    if pd.isna(v):
+        return "缺值 missing"
+    return ("≈ " if status == "approximate" else "") + fmt(v, unit)
+
 def fmt(v, unit):
+    if unit == "cases":
+        return f"{v:,.0f} 件 / cases"
     f, u = disp(unit)
     x = v / f
     if unit in ("kgCO2e/kWh","minutes","times"):
@@ -95,8 +102,8 @@ with tab_kpi:
     f, u = disp(unit)
     have = a.dropna(subset=["value"])
 
-    if kpi == "Community donations":
-        st.warning("2022 年暫採英文報告第 118 頁約 1.04527 億元。中文版金額為其十倍，兩者尚未一致。 / The 2022 amount is provisional. See Donation 2022 in Excel.")
+    if kpi.startswith("Community donation cases"):
+        st.caption("台電 2023–2025 年以約數揭露，變化率亦為概估。 / Counts for 2023–25 and related changes are approximate.")
     if a.status.eq("proxy").all():
         st.info("替代指標 / Replacement KPI · " + a.iloc[-1].note.split(" · ")[0])
         if kpi.startswith("Employee indictment"):
@@ -111,16 +118,16 @@ with tab_kpi:
         delta = None
         if len(have) > 1 and first.value != 0:
             ch = (last.value - first.value) / abs(first.value)
-            delta = f"{ch:+.1%} vs {int(first.year)}"
-        m1.metric(f"最新值 Latest ({int(last.year)})", fmt(last.value, unit), delta,
-                  delta_color="off" if a.status.eq("proxy").all() or kpi=="Community donations" else "inverse" if kpi.startswith(LOWER_IS_BETTER) else "normal")
+            delta = ("≈ " if "approximate" in (first.status, last.status) else "") + f"{ch:+.1%} vs {int(first.year)}"
+        m1.metric(f"最新值 Latest ({int(last.year)})", shown_value(last.value, unit, last.status), delta,
+                  delta_color="off" if a.status.eq("proxy").all() or kpi.startswith("Community donation cases") else "inverse" if kpi.startswith(LOWER_IS_BETTER) else "normal")
         m2.metric("資料年數 Years with data", f"{len(have)} / {len(YEARS)}")
         missing = [str(y) for y in YEARS if y not in set(have.year)]
         m3.metric("缺值年份 Missing years", ", ".join(missing) if missing else "—")
 
         a["shown"] = a.value / f
         a["year_s"] = a.year.astype(str)
-        a["value_txt"] = [fmt(v, unit) if pd.notna(v) else "缺值 missing" for v in a.value]
+        a["value_txt"] = [shown_value(r.value, unit, r.status) for r in a.itertuples()]
         yfmt = ".3f" if unit in ("kgCO2e/kWh", "minutes", "times") else ",.2~f"
         x = alt.X("year_s:O", title=None, sort=[str(y) for y in YEARS], scale=alt.Scale(domain=[str(y) for y in YEARS]),
                   axis=alt.Axis(labelAngle=0))
@@ -222,11 +229,11 @@ with tab_scn:
 
 # ================= Coverage =================
 with tab_cov:
-    st.caption("完整度衡量調整後指標的數值涵蓋率。含 4 項替代指標及 1 筆暫採金額。 / Coverage includes four replacement KPIs and one disputed value.")
+    st.caption("完整度衡量調整後指標的數值涵蓋率。睦鄰案件 2023–25 年為約數。 / Coverage includes four proxies and approximate community case counts for 2023–25.")
     cov = d.copy()
     cov["state"] = cov.value.notna().map({True: "有數值 Has value", False: "缺值 Missing"})
     cov["year_s"] = cov.year.astype(str)
-    cov["value_txt"] = [fmt(v, u) if pd.notna(v) else "—" for v, u in zip(cov.value, cov.unit)]
+    cov["value_txt"] = [shown_value(r.value, r.unit, r.status) for r in cov.itertuples()]
     n_have, n_all = int(cov.value.notna().sum()), len(cov)
     v1, v2, v3 = st.columns(3)
     v1.metric(f"資料完整度 Completeness ({n_have}/{n_all} cells)", f"{n_have/n_all:.0%}")

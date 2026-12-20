@@ -28,7 +28,7 @@ python -m streamlit run app.py
 
 2021–2025 年調整後共 38 項指標，190 筆均有值。四項指標整列替換，涵蓋原來的 17 筆缺值。Excel 的 Previous KPIs 保留原有 20 列，含 3 筆反貪宣導人次。原始碳盤查仍有缺口。
 
-All 190 revised observations have values, including one provisional amount. Four complete series replace the original measures. The Previous KPIs sheet archives the retired rows. Energy activity cannot be added to Scope 1 or used directly as Scope 2 or 3 emissions.
+All 190 revised observations have values, including approximate counts. Four complete series replace the original measures. The Previous KPIs sheet archives the retired rows. Energy activity cannot be added to Scope 1 or used directly as Scope 2 or 3 emissions.
 
 | 原指標 Previous | 替代指標 Replacement | 2021 | 2022 | 2023 | 2024 | 2025 |
 |---|---|---:|---:|---:|---:|---:|
@@ -41,11 +41,19 @@ All 190 revised observations have values, including one provisional amount. Four
 
 The CSV records coal in tonnes and links each observation to its source page. The 2025 legal category is broader. Indictments establish neither guilt nor training effectiveness.
 
-### 2022 睦鄰捐助 / Community donations
+### 睦鄰捐助案件數 / Community donation cases
 
-暫採台電英文報告 [p. 118](https://www.taipower.com.tw/mag/Sustainability_en/2022sustainability.pdf#page=118) 的約 104.527 百萬元，保留原值及 source_conflict 警示。中文版 pp. 12、99、118 與英文 [p. 12](https://www.taipower.com.tw/mag/Sustainability_en/2022sustainability.pdf#page=12)、[p. 131](https://www.taipower.com.tw/mag/Sustainability_en/2022sustainability.pdf#page=131) 為其十倍。經濟部[台電 111 年度睦鄰經費明細](https://www.moea.gov.tw/Mns/CNC/content/wHandMenuFile.ashx?file_id=31726#page=1) 第 1 頁單位為千元。由 190 頁擷取 3,448 筆，共 96,474,190 元，與永續報告 3,758 件筆數不同。逐頁小計見 Register 2022，不能直接核定年度總額。
+採台電各年度中文永續報告書的睦鄰案件數。2023–2025 年正文以約數揭露，CSV 保留數值並以 `status=approximate` 標示。舊金額查核表已隱藏存檔，未納入現行分析。
 
-The English narrative supports the provisional NT$104.527 million. The Chinese report, English summary and English appendix give ten times that amount. The ministry register uses NT$ thousands and has a different extracted count. Exclude this disputed observation from firm conclusions.
+Counts refer to annual cases, not unique recipients. The 2023–25 figures are approximate. The archived donation amounts are excluded from analysis.
+
+| 年度 Year | 件數 Cases | 台電永續報告書 Report | 印刷頁 Printed page |
+|---|---:|---|---:|
+| 2021 | 3,534 | [PDF p. 112](https://service.taipower.com.tw/csr/download/sustainables/Aw/2021_csr.pdf#page=112) | 111 |
+| 2022 | 3,758 | [PDF p. 118](https://service.taipower.com.tw/csr/download/sustainables/gK/20230826_%E5%8F%B0%E7%81%A3%E9%9B%BB%E5%8A%9B%E5%85%AC%E5%8F%B8_%E4%B8%AD%E6%96%87_%E5%85%A8%E5%86%8A.pdf#page=118) | 117 |
+| 2023 | 約 4,000 | [PDF p. 114](https://service.taipower.com.tw/csr/download/sustainables/az/2023Taipower%20Sustainability%20Report.pdf?download=1#page=114) | 113 |
+| 2024 | 約 4,600 | [PDF p. 122](https://service.taipower.com.tw/csr/download/sustainables/5B/2024Taipower_Sustainability_Report-20251105.pdf#page=122) | 121 |
+| 2025 | 約 4,300 | [PDF p. 142](https://service.taipower.com.tw/csr/download/sustainables/Bd/2025-Taipower-Sustainability-Report-c.pdf#page=142) | 141 |
 
 Excel 的 Audit 工作表與 CSV 採 PDF 檢視器頁碼。依 prior_review 篩選原狀態，original_value 為原值，value 為本次採用值，note 記錄換算與限制。百分比存為小數。
 
