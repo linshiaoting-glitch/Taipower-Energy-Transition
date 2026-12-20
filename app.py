@@ -3,6 +3,7 @@ from pathlib import Path
 
 import altair as alt
 import pandas as pd
+import research
 import streamlit as st
 
 st.set_page_config(page_title="Taipower Energy Transition", page_icon="⚡", layout="wide")
@@ -31,6 +32,7 @@ GROUPS = {
 def group_of(k):
     return next((g for g, keys in GROUPS.items() if any(k.startswith(x) for x in keys)), "其他 Other")
 d["group"] = d.kpi.map(group_of)
+d, audit = research.reconcile(d)
 
 LOWER_IS_BETTER = ("Scope", "Public utility sales emission", "System line loss", "PM ", "SOx", "NOx", "SAIDI", "SAIFI")
 
@@ -62,9 +64,14 @@ st.markdown(
 )
 
 st.title("⚡ 台電能源轉型 · Taipower Energy Transition")
-st.markdown('<div class="sub">Version 2.2 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub">Version 3.0 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
 st.warning("暫定歷史資料，尚未獨立查證 · Provisional historical inputs; not independently verified. "
            "空白代表缺值，不是零 · Blank values are missing, not zero.", icon="⚠️")
+
+st.caption("範疇一 2022–2024 已按多氣體口徑調整，見研究專區的資料查證。 / See Research → Verification for Scope 1 adjustments.")
+if st.radio("工作區 / Workspace", ["儀表板 Dashboard","研究專區 Research"], horizontal=True, key="workspace").endswith("Research"):
+    research.render(audit)
+    st.stop()
 
 def base_chart(df):
     return alt.Chart(df).properties(height=320)
@@ -165,7 +172,7 @@ with tab_mix:
         .mark_text(color="white", fontSize=12, fontWeight="bold") \
         .encode(y=alt.Y("year_s:O", sort="descending"), x="mid:Q", text="seg:N")
     st.altair_chart(style(bars + txt), width="stretch")
-    st.markdown('<div class="note">2021–2022 自發／外購電資料尚待蒐集 · 2021–2022 split not yet collected.</div>',
+    st.markdown('<div class="note">2021–2022 缺值。2025 分項合計較淨發購電多 100 GWh，占比採分項合計。 · 2021–22 missing. In 2025 components exceed net supply by 100 GWh. Shares use their sum.</div>',
                 unsafe_allow_html=True)
 
 # ================= Scenario =================
@@ -242,6 +249,7 @@ st.caption("方法參考 Method reference: Guidehouse ComEd CY2025/CY2026 Evalua
 
 with tab_policy:
     st.header("政策評估 / Policy evaluation")
+    research.cite("G","T")
     st.caption("ComEd-inspired evaluation framework adapted to Taiwan; proposed methods, not verified policy impacts. / 參考 ComEd 的評估概念，非已驗證政策成果。")
     questions = [
         ("EQ1 — Decarbonization", "減碳有效性", "Scope 1, sales emission factor / 排放量與售電排放係數", "Baseline and target comparison; counterfactual needed for attribution / 基準與目標比較，歸因需反事實", ("Scope 1", "Public utility sales emission"), "Official targets and counterfactual / 官方目標與反事實"),
@@ -303,6 +311,7 @@ with tab_risk:
 
     st.divider()
     st.subheader("TNFD & TCFD / 自然與氣候相關財務揭露")
+    research.cite("N","L","T","C")
     st.caption("Proposed research mapping, not a compliance assessment or verified Taipower disclosure. / 研究架構，非合規認證或已核實台電揭露。")
     framework = st.radio("Framework / 架構", ["TNFD", "TCFD"], horizontal=True)
     pillars = pd.DataFrame([
@@ -311,6 +320,8 @@ with tab_risk:
         ["Risk management / 風險管理","Risk and impact identification, prioritization and monitoring / 風險與衝擊辨識、排序與監測","Identify, assess and manage climate risks / 辨識、評估及管理氣候風險"],
         ["Metrics and targets / 指標與目標","Water, biodiversity, pollution and restoration / 水資源、生物多樣性、污染及復育","GHG emissions, carbon intensity, climate targets / 溫室氣體、碳強度及氣候目標"]
     ],columns=["Pillar / 支柱","TNFD","TCFD"])
+    if framework == "TNFD":
+        pillars.iloc[2,0] = "Risk and impact management / 風險與影響管理"
     st.dataframe(pillars[["Pillar / 支柱",framework]],hide_index=True,width="stretch")
     if framework == "TNFD":
         st.markdown("**LEAP — Locate, Evaluate, Assess, Prepare / 定位、評估、分析、準備**")
@@ -358,3 +369,4 @@ with tab_carbon:
     st.dataframe(carbon[["year","kpi","unit","value","status","source"]],hide_index=True)
     st.download_button("下載資料 / Download inventory",carbon.to_csv(index=False).encode("utf-8-sig"),"carbon_inventory.csv","text/csv")
     st.caption("Do not sum alternative Scope 2 accounting methods or treat missing Scope 3 as zero. / 不重複加總範疇二替代方法，範疇三缺值不視為零。")
+
