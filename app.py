@@ -62,7 +62,7 @@ st.markdown(
 )
 
 st.title("⚡ 台電能源轉型 · Taipower Energy Transition")
-st.markdown('<div class="sub">ESG 指標儀表板 · ESG KPI dashboard, 2021–2025</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub">Version 2.0 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
 st.warning("暫定歷史資料，尚未獨立查證 · Provisional historical inputs; not independently verified. "
            "空白代表缺值，不是零 · Blank values are missing, not zero.", icon="⚠️")
 
@@ -75,8 +75,8 @@ def style(chart):
                             tickColor="#d0d0d0", labelFontSize=12, titleFontSize=12, titleFontWeight="normal")
             .configure_legend(labelColor=INK, titleColor=INK_2, orient="top", labelFontSize=12))
 
-tab_kpi, tab_mix, tab_scn, tab_cov = st.tabs(
-    ["📈 指標趨勢 KPI trends", "🔌 發購電結構 Supply mix", "🎯 減碳情境 Scenario", "🧩 資料完整度 Data coverage"])
+tab_kpi, tab_mix, tab_scn, tab_cov, tab_policy, tab_risk, tab_carbon = st.tabs(
+    ["📈 指標趨勢 KPI trends", "🔌 發購電結構 Supply mix", "🎯 減碳情境 Scenario", "🧩 資料完整度 Data coverage", "政策評估 Policy", "環境風險 Risk", "碳盤查 Carbon"])
 
 # ================= KPI trends =================
 with tab_kpi:
@@ -95,7 +95,7 @@ with tab_kpi:
         last, first = have.iloc[-1], have.iloc[0]
         m1, m2, m3 = st.columns(3)
         delta = None
-        if len(have) > 1:
+        if len(have) > 1 and first.value != 0:
             ch = (last.value - first.value) / abs(first.value)
             delta = f"{ch:+.1%} vs {int(first.year)}"
         m1.metric(f"最新值 Latest ({int(last.year)})", fmt(last.value, unit), delta,
@@ -239,3 +239,35 @@ with tab_cov:
 st.divider()
 st.caption("方法參考 Method reference: Guidehouse ComEd CY2025/CY2026 Evaluation Plans; CY2025 Summary Impact Evaluation Report; "
            "PA580 memo. Illinois statutory rules are not Taiwan rules.")
+
+with tab_policy:
+    st.header("政策評估 / Policy evaluation")
+    st.caption("ComEd-inspired illustrative calculator; not official Taipower results. / 示意試算，非官方成果。")
+    gross=st.number_input("年度毛節電 Gross annual savings (MWh)",min_value=0.0,value=1000.0)
+    ntg=st.slider("淨毛比 Net-to-gross",0.0,1.0,0.8)
+    benefit=st.number_input("每 MWh 避免成本 Avoided cost (NTD/MWh)",min_value=0.0,value=3000.0)
+    cost=st.number_input("初始總資源成本 Upfront resource cost (NTD)",min_value=1.0,value=10000000.0)
+    life=st.slider("年限 Lifetime (years)",1,30,10)
+    rate=st.slider("折現率 Discount rate (%)",0.0,15.0,3.0)/100
+    pv=sum(gross*ntg*benefit/(1+rate)**t for t in range(1,life+1))
+    c=st.columns(3)
+    c[0].metric("Net savings / 淨節電 MWh",f"{gross*ntg:,.1f}")
+    c[1].metric("Illustrative NPV / 淨現值 NTD",f"{pv-cost:,.0f}")
+    c[2].metric("Benefit-cost ratio / 效益成本比",f"{pv/cost:.2f}")
+    st.caption("Assumes constant annual savings and avoided cost, no recurring costs. Not a complete TRC or UCT. / 假設年度節電與避免成本固定，未計經常成本。")
+with tab_risk:
+    st.header("環境風險 / Environmental risk")
+    risk=st.selectbox("Risk / 風險",["Flood / 洪水","Heat / 高溫","Fuel supply / 燃料供應","Water / 水資源","Grid / 電網"])
+    likelihood=st.slider("Likelihood / 可能性",1,5,3)
+    severity=st.slider("Severity / 嚴重度",1,5,3)
+    score=likelihood*severity
+    st.metric("Illustrative risk score / 示意風險分數",score)
+    matrix=pd.DataFrame([[i*j for j in range(1,6)] for i in range(1,6)],index=range(1,6),columns=range(1,6))
+    st.dataframe(matrix.style.background_gradient(cmap="YlOrRd",axis=None))
+    st.caption("User-assigned scores, not measured probabilities. / 使用者假設評分，非實測機率。")
+with tab_carbon:
+    st.header("碳盤查 / Carbon inventory")
+    carbon=d[d.kpi.str.startswith(("Scope 1","Scope 2","Scope 3"))]
+    st.dataframe(carbon[["year","kpi","unit","value","status","source"]],hide_index=True)
+    st.download_button("下載資料 / Download inventory",carbon.to_csv(index=False).encode("utf-8-sig"),"carbon_inventory.csv","text/csv")
+    st.caption("Do not sum alternative Scope 2 accounting methods or treat missing Scope 3 as zero. / 不重複加總範疇二替代方法，範疇三缺值不視為零。")
