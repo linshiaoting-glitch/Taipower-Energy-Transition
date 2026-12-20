@@ -8,10 +8,15 @@ def test_research():
     view,audit=reconcile(raw)
     assert len(audit)==190 and not audit.duplicated(["year","kpi"]).any()
     assert audit.source.str.contains(r"#page=\d+$").all()
-    assert audit.value.isna().sum()==17
-    assert (audit.original_value.isna() & audit.value.notna()).sum()==117
-    pending=audit[audit.prior_review.str.endswith("Pending")]
-    assert len(pending)==38 and (pending.original_value==pending.value).sum()==34
+    assert audit.value.notna().all() and audit.kpi.nunique()==38
+    assert audit.groupby("kpi").year.apply(lambda y: set(y)==set(range(2021,2026))).all()
+    proxies=audit[audit.status=="proxy"]
+    assert len(proxies)==20 and proxies.prior_review.str.endswith("Missing").sum()==17
+    assert proxies.groupby("kpi").unit.nunique().eq(1).all()
+    assert proxies.groupby("unit").size().to_dict()=={"GWh":10,"cases":5,"tonnes":5}
+    assert not audit.kpi.str.startswith(("Scope 2","Scope 3","Anti-corruption")).any()
+    donation=audit[audit.status=="source_conflict"].squeeze()
+    assert donation.year==2022 and donation.value==104527000 and donation.original_value==1045270000
     assert view[view.label=="Scope 1 emissions"].value.dropna().tolist()==[98771000,98480000,93480000,91450000,88480000]
     assert simulate(1000,42,50,4,3000,0).loss_million_NTD.eq(.6).all()
     assert simulate(1000,42,50,4,3000,.3).equals(simulate(1000,42,50,4,3000,.3))

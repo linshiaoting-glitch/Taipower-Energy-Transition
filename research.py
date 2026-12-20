@@ -49,7 +49,7 @@ def csv(df, name):
 def reconcile(raw):
     """Use the same page-reviewed values in the CSV, workbook and charts."""
     fields = ["year", "kpi", "unit", "original_value", "value", "prior_review",
-              "review", "status", "locator", "source", "note"]
+              "review", "status", "locator", "source", "note", "cross_check"]
     return raw.copy(), raw[fields].copy()
 
 
@@ -169,11 +169,13 @@ def scenario(mc):
 def verification(audit):
     st.subheader("資料查證 / Data verification")
     st.write("每列對應一項指標及一年。原文連結使用 PDF 檢視器頁次。 / Each row links one KPI-year to a PDF page.")
-    cols = st.columns(3)
+    cols = st.columns(4)
     cols[0].metric("有值 / Available", f"{audit.value.count()} / {len(audit)}")
-    cols[1].metric("補入 / Filled", int((audit.original_value.isna() & audit.value.notna()).sum()))
+    cols[1].metric("補入 / Filled", int(audit.review.eq("補入 / Filled").sum()))
     cols[2].metric("缺值 / Missing", int(audit.value.isna().sum()))
-    st.caption("範疇一優先採總量。2022 年睦鄰捐助沿用原文，單位待確認。 / Scope 1 uses reported totals. The 2022 donation unit needs confirmation.")
+    cols[3].metric("替代指標 / Replacement KPIs", audit.loc[audit.status.eq("proxy"),"kpi"].nunique())
+    st.caption("替代指標涵蓋五年，原序列保留於 Excel 的 Previous KPIs。 / Five-year replacements are separate from the archived series.")
+    st.warning("2022 睦鄰捐助暫採英文正文約 104,527,000 元，與中文報告相差十倍。 / Conflicting 2022 figures. See Donation 2022 for the comparison.")
     a,b,c=st.columns(3)
     prior=c.selectbox("原狀態 / Prior",["全部 All"]+sorted(audit.prior_review.unique()))
     year=a.selectbox("年 / Year",["全部 All"]+sorted(audit.year.unique().tolist()))
@@ -185,7 +187,7 @@ def verification(audit):
         rows=rows[rows.review==state]
     if prior!="全部 All":
         rows=rows[rows.prior_review==prior]
-    st.caption("缺值列的連結指向已查閱的章節。 / Missing rows link to sections checked.")
+    st.caption("來源使用 PDF 頁序。替代列的原狀態指前一版指標。 / PDF viewer pages. Prior status on replacements refers to the retired KPI.")
     st.dataframe(rows,hide_index=True,column_config={"source":st.column_config.LinkColumn("原文 / Source",display_text="PDF ↗")})
     csv(rows,"evidence_audit")
 

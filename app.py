@@ -19,13 +19,13 @@ d["label"] = d.kpi.str.split(" / ").str[0]
 d["zh"] = d.kpi.str.split(" / ").str[1].fillna("")
 
 GROUPS = {
-    "氣候 Climate": ["Scope 1", "Scope 2", "Scope 3", "Public utility sales emission factor"],
-    "能源 Energy": ["Net generated", "Purchased power", "Own generation", "Renewable", "System capacity",
+    "氣候 Climate": ["Scope 1", "Coal consumption", "Public utility sales emission factor"],
+    "能源 Energy": ["Private thermal", "Net generated", "Purchased power", "Own generation", "Renewable", "System capacity",
                    "Own capacity", "Equipment utilization", "System line loss rate"],
     "環境 Environment": ["Thermal wastewater", "Coal ash", "PM intensity", "SOx intensity", "NOx intensity"],
     "社會 Social": ["Employees", "New employees", "Training attendance", "Safety training", "Community donations",
                    "Public welfare", "Customer satisfaction", "Customers"],
-    "治理 Governance": ["Government ownership", "Anti-corruption"],
+    "治理 Governance": ["Government ownership", "Employee indictment"],
     "電網 Grid": ["Smart meter", "Demand response", "Friendly load", "SAIDI", "SAIFI", "Research reports"],
     "財務 Finance": ["Revenue", "Net income", "Assets", "Capital"],
 }
@@ -82,7 +82,7 @@ def style(chart):
             .configure_legend(labelColor=INK, titleColor=INK_2, orient="top", labelFontSize=12))
 
 tab_kpi, tab_mix, tab_scn, tab_cov, tab_policy, tab_risk, tab_carbon = st.tabs(
-    ["📈 指標趨勢 KPI trends", "🔌 發購電結構 Supply mix", "🎯 減碳情境 Scenario", "🧩 資料完整度 Data coverage", "政策評估 Policy", "環境風險 Risk", "碳盤查 Carbon"])
+    ["📈 指標趨勢 KPI trends", "🔌 發購電結構 Supply mix", "🎯 減碳情境 Scenario", "🧩 資料完整度 Data coverage", "政策評估 Policy", "環境風險 Risk", "碳與能源 Carbon & energy"])
 
 # ================= KPI trends =================
 with tab_kpi:
@@ -96,7 +96,11 @@ with tab_kpi:
     have = a.dropna(subset=["value"])
 
     if kpi == "Community donations":
-        st.warning("2022 年原文約 104,527 萬元，單位待確認。 / 2022 is an outlier. Verify the reported unit before comparisons.")
+        st.warning("2022 年暫採英文報告第 118 頁約 1.04527 億元。中文版金額為其十倍，兩者尚未一致。 / The 2022 amount is provisional. See Donation 2022 in Excel.")
+    if a.status.eq("proxy").all():
+        st.info("替代指標 / Replacement KPI · " + a.iloc[-1].note.split(" · ")[0])
+        if kpi.startswith("Employee indictment"):
+            st.caption("2021–24 年列貪污治罪條例案件，2025 年列涉法案件。不能據此判斷反貪宣導成效。 / The legal scope broadens in 2025. Counts do not measure training effectiveness.")
     if kpi in ("SAIDI", "SAIFI"):
         st.caption("2021、2022 年排除指定重大事故，含事故數值見查證頁。 / Selected major outages excluded in 2021–22. See audit notes for inclusive values.")
     if have.empty:
@@ -109,7 +113,7 @@ with tab_kpi:
             ch = (last.value - first.value) / abs(first.value)
             delta = f"{ch:+.1%} vs {int(first.year)}"
         m1.metric(f"最新值 Latest ({int(last.year)})", fmt(last.value, unit), delta,
-                  delta_color="inverse" if kpi.startswith(LOWER_IS_BETTER) else "normal")
+                  delta_color="off" if a.status.eq("proxy").all() or kpi=="Community donations" else "inverse" if kpi.startswith(LOWER_IS_BETTER) else "normal")
         m2.metric("資料年數 Years with data", f"{len(have)} / {len(YEARS)}")
         missing = [str(y) for y in YEARS if y not in set(have.year)]
         m3.metric("缺值年份 Missing years", ", ".join(missing) if missing else "—")
@@ -218,6 +222,7 @@ with tab_scn:
 
 # ================= Coverage =================
 with tab_cov:
+    st.caption("完整度衡量調整後指標的數值涵蓋率。含 4 項替代指標及 1 筆暫採金額。 / Coverage includes four replacement KPIs and one disputed value.")
     cov = d.copy()
     cov["state"] = cov.value.notna().map({True: "有數值 Has value", False: "缺值 Missing"})
     cov["year_s"] = cov.year.astype(str)
@@ -347,7 +352,7 @@ with tab_risk:
             ("Flood and typhoon / 洪水與颱風","Physical / 實體","Asset damage and outages / 設備損壞與停電","Outage duration and repair costs / 停電時間與修復成本","Flood protection and grid hardening / 防洪與電網強韌化","EQ5"),
             ("Carbon pricing / 碳定價","Transition / 轉型","Carbon-related operating costs / 碳相關營運成本","Scope 1 and carbon price / 範疇一與碳價","Low-carbon generation / 低碳發電","EQ1, EQ3"),
             ("Clean energy / 潔淨能源","Opportunity / 機會","Efficiency and renewable deployment / 節能與再生能源","Net MWh saved and emissions / 淨節電與排放","Efficiency investment / 節能投資","EQ1, EQ2")]
-        prefixes=("Scope 1","Scope 2","Scope 3","Public utility sales emission","SAIDI","SAIFI","Demand response","Renewable")
+        prefixes=("Scope 1","Renewable power purchases","Private thermal","Coal consumption","Public utility sales emission","SAIDI","SAIFI","Demand response","Renewable")
         st.markdown("[TCFD recommendations](https://www.fsb-tcfd.org/recommendations/) · [IFRS S2 climate disclosures](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/)")
         st.caption("TCFD recommendations are incorporated into IFRS S2; this mapping does not establish IFRS S2 compliance. / TCFD 建議已納入 IFRS S2，本架構不代表符合 IFRS S2。")
     register = pd.DataFrame(items,columns=["Issue / 議題","Type / 類型","Exposure / 暴露","Proposed KPI / 建議指標","Response / 因應","Policy EQ"])
@@ -367,9 +372,9 @@ with tab_risk:
     st.download_button("Download framework register / 下載評估架構",register.to_csv(index=False).encode("utf-8-sig"),framework.lower()+"_register.csv","text/csv")
 
 with tab_carbon:
-    st.header("碳盤查 / Carbon inventory")
-    carbon=d[d.kpi.str.startswith(("Scope 1","Scope 2","Scope 3"))]
+    st.header("範疇一與能源活動 / Scope 1 and energy activity")
+    carbon=d[d.kpi.str.startswith(("Scope 1","Renewable power purchases","Private thermal","Coal consumption"))]
     st.dataframe(carbon[["year","kpi","unit","value","status","locator","source","note"]],hide_index=True)
-    st.download_button("下載資料 / Download inventory",carbon.to_csv(index=False).encode("utf-8-sig"),"carbon_inventory.csv","text/csv")
-    st.caption("Do not sum alternative Scope 2 accounting methods or treat missing Scope 3 as zero. / 不重複加總範疇二替代方法，範疇三缺值不視為零。")
+    st.download_button("下載資料 / Download series",carbon.to_csv(index=False).encode("utf-8-sig"),"carbon_and_energy.csv","text/csv")
+    st.caption("購電量與燃煤用量僅供分析能源活動，未估算範疇二或三。 / Power purchases and coal use are activity data. Scope 2 and 3 emissions remain unquantified here.")
 

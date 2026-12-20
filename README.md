@@ -26,16 +26,32 @@ python -m streamlit run app.py
 
 [Excel 查核表](Taipower_Master.xlsx) · [CSV 逐筆資料](Taipower_Data.csv) · [台電歷年永續報告書 / Taipower reports](https://service.taipower.com.tw/csr/report-download/csr)
 
-2021–2025 共 38 項指標、190 筆。原待查 38 筆中 34 筆相符、4 筆修正。原缺 134 筆補入 117 筆。範疇二兩種方法各缺 5 年、範疇三缺 5 年、反貪宣導缺 2021–2022 年。缺值列列出查閱章節，不以零替代。
+2021–2025 年調整後共 38 項指標，190 筆均有值。四項指標整列替換，涵蓋原來的 17 筆缺值。Excel 的 Previous KPIs 保留原有 20 列，含 3 筆反貪宣導人次。原始碳盤查仍有缺口。
 
-Of 190 rows, 173 contain values. Of the 38 pending rows, 34 matched and four changed. We filled 117 of 134 gaps. Missing rows document sections checked for Scope 2 by method, Scope 3 totals and early anti-corruption participation.
+All 190 revised observations have values, including one provisional amount. Four complete series replace the original measures. The Previous KPIs sheet archives the retired rows. Energy activity cannot be added to Scope 1 or used directly as Scope 2 or 3 emissions.
+
+| 原指標 Previous | 替代指標 Replacement | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---:|---:|---:|---:|---:|
+| Scope 2 市場法 Market | 外購再生能源 Renewable purchases (GWh) | 11,900 | 15,300 | 19,700 | 25,130 | 26,600 |
+| Scope 2 地點法 Location | 民營火力購電 Private thermal purchases (GWh) | 42,700 | 43,700 | 45,300 | 48,000 | 48,700 |
+| Scope 3 | 燃煤用量 Coal consumed (million tonnes) | 28.295 | 28.115 | 26.823 | 24.563 | 21.617 |
+| 反貪宣導人次 Outreach | 員工涉法起訴案件 Employee indictment cases | 3 | 1 | 1 | 2 | 2 |
+
+各年購電量依序見台電永續報告 PDF 第 7、6、6、7、7 頁，起訴案件見第 44、50、38、37、30 頁。燃煤見 2021 年第 84 頁、2023 年第 71 頁（含 2022 年）、2024 年第 76 頁及 2025 年第 86 頁。CSV 燃煤單位為公噸。2021–24 年列貪污治罪條例案件，2025 年列涉法案件。起訴不代表定罪，無法直接衡量宣導成效。
+
+The CSV records coal in tonnes and links each observation to its source page. The 2025 legal category is broader. Indictments establish neither guilt nor training effectiveness.
+
+### 2022 睦鄰捐助 / Community donations
+
+暫採台電英文報告 [p. 118](https://www.taipower.com.tw/mag/Sustainability_en/2022sustainability.pdf#page=118) 的約 104.527 百萬元，保留原值及 source_conflict 警示。中文版 pp. 12、99、118 與英文 [p. 12](https://www.taipower.com.tw/mag/Sustainability_en/2022sustainability.pdf#page=12)、[p. 131](https://www.taipower.com.tw/mag/Sustainability_en/2022sustainability.pdf#page=131) 為其十倍。經濟部[台電 111 年度睦鄰經費明細](https://www.moea.gov.tw/Mns/CNC/content/wHandMenuFile.ashx?file_id=31726#page=1) 第 1 頁單位為千元。由 190 頁擷取 3,448 筆，共 96,474,190 元，與永續報告 3,758 件筆數不同。逐頁小計見 Register 2022，不能直接核定年度總額。
+
+The English narrative supports the provisional NT$104.527 million. The Chinese report, English summary and English appendix give ten times that amount. The ministry register uses NT$ thousands and has a different extracted count. Exclude this disputed observation from firm conclusions.
 
 Excel 的 Audit 工作表與 CSV 採 PDF 檢視器頁碼。依 prior_review 篩選原狀態，original_value 為原值，value 為本次採用值，note 記錄換算與限制。百分比存為小數。
 
 Use the Audit sheet or filter the CSV by prior_review. Compare original_value with value and see note for conversions. Pages follow the PDF viewer. Percentages are fractions.
 
 - 2022 範疇一採當年報告 PDF p. 46 的 9,848 萬噸。2024 報告 p. 78 分項加總為 9,846 萬噸。 / The stated total takes precedence over rounded gas components.
-- 2022 睦鄰捐助依 PDF pp. 12, 99, 118 原文換算，金額異常，標記 unit_check。 / Confirm the 2022 donation unit before using it in trend analysis.
 - 2021–22 稅後損益採台電 114 年院核預算書 PDF p. 90 所列審定數。2023–25 財務取 2025 報告 p. 20。 / Net income uses final accounts through 2024 and CPA figures for 2025.
 - SAIDI、SAIFI 依 2023 報告 p. 60 和 2025 報告 p. 71 的實績，2021–22 排除特定重大事故。 / Inclusive figures for those two years are in the notes.
 - 2025 友善降載採 p. 90 分項 1,764 次。另有自主降載 49 次。 / Friendly reductions exclude 49 voluntary events.
