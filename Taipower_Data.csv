@@ -1,0 +1,191 @@
+﻿year,kpi,unit,value,source,status
+2021,Scope 1 emissions / 範疇一,tCO2e,,https://service.taipower.com.tw/csr/download/sustainables/5B/2024Taipower%20Sustainability%20Report.pdf#page=78 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Scope 1 emissions / 範疇一,tCO2e,97750000,https://service.taipower.com.tw/csr/download/sustainables/5B/2024Taipower%20Sustainability%20Report.pdf#page=78 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2023,Scope 1 emissions / 範疇一,tCO2e,92860000,https://service.taipower.com.tw/csr/download/sustainables/5B/2024Taipower%20Sustainability%20Report.pdf#page=78 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2024,Scope 1 emissions / 範疇一,tCO2e,90850000,https://service.taipower.com.tw/csr/download/sustainables/5B/2024Taipower%20Sustainability%20Report.pdf#page=78 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2025,Scope 1 emissions / 範疇一,tCO2e,88480000,https://service.taipower.com.tw/csr/download/sustainables/5B/2024Taipower%20Sustainability%20Report.pdf#page=78 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Scope 2 market-based,tCO2e,,,missing
+2022,Scope 2 market-based,tCO2e,,,missing
+2023,Scope 2 market-based,tCO2e,,,missing
+2024,Scope 2 market-based,tCO2e,,,missing
+2025,Scope 2 market-based,tCO2e,,,missing
+2021,Scope 2 location-based,tCO2e,,,missing
+2022,Scope 2 location-based,tCO2e,,,missing
+2023,Scope 2 location-based,tCO2e,,,missing
+2024,Scope 2 location-based,tCO2e,,,missing
+2025,Scope 2 location-based,tCO2e,,,missing
+2021,Scope 3 emissions,tCO2e,,,missing
+2022,Scope 3 emissions,tCO2e,,,missing
+2023,Scope 3 emissions,tCO2e,,,missing
+2024,Scope 3 emissions,tCO2e,,,missing
+2025,Scope 3 emissions,tCO2e,,,missing
+2021,Public utility sales emission factor / 售電排碳係數,kgCO2e/kWh,,https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=6c4d31c834bb41ffae8aecf2d821417c ; https://www.cna.com.tw/news/afe/202606020349.aspx,missing
+2022,Public utility sales emission factor / 售電排碳係數,kgCO2e/kWh,,https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=6c4d31c834bb41ffae8aecf2d821417c ; https://www.cna.com.tw/news/afe/202606020349.aspx,missing
+2023,Public utility sales emission factor / 售電排碳係數,kgCO2e/kWh,0.494,https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=6c4d31c834bb41ffae8aecf2d821417c ; https://www.cna.com.tw/news/afe/202606020349.aspx,provisional
+2024,Public utility sales emission factor / 售電排碳係數,kgCO2e/kWh,0.474,https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=6c4d31c834bb41ffae8aecf2d821417c ; https://www.cna.com.tw/news/afe/202606020349.aspx,provisional
+2025,Public utility sales emission factor / 售電排碳係數,kgCO2e/kWh,0.467,https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=6c4d31c834bb41ffae8aecf2d821417c ; https://www.cna.com.tw/news/afe/202606020349.aspx,provisional
+2021,Net generated and purchased power / 淨發購電,GWh,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Net generated and purchased power / 淨發購電,GWh,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Net generated and purchased power / 淨發購電,GWh,245500,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2024,Net generated and purchased power / 淨發購電,GWh,251440,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2025,Net generated and purchased power / 淨發購電,GWh,252400,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Purchased power / 外購電,GWh,,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Purchased power / 外購電,GWh,,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Purchased power / 外購電,GWh,71000,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2024,Purchased power / 外購電,GWh,79350,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2025,Purchased power / 外購電,GWh,84400,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Own generation / 自發電,GWh,,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Own generation / 自發電,GWh,,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Own generation / 自發電,GWh,174500,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2024,Own generation / 自發電,GWh,172090,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2025,Own generation / 自發電,GWh,168100,https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Renewable net generation and purchases,GWh,15800,https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=110252,provisional
+2022,Renewable net generation and purchases,GWh,21600,https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=110252,provisional
+2023,Renewable net generation and purchases,GWh,,https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=110252,missing
+2024,Renewable net generation and purchases,GWh,,https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=110252,missing
+2025,Renewable net generation and purchases,GWh,,https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=110252,missing
+2021,System line loss rate,%,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements ; https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=6,missing
+2022,System line loss rate,%,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements ; https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=6,missing
+2023,System line loss rate,%,0.032,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements ; https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=6,provisional
+2024,System line loss rate,%,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements ; https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=6,missing
+2025,System line loss rate,%,0.0319,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements ; https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=6,provisional
+2021,Thermal wastewater recycling,%,,https://service.taipower.com.tw/csr/,missing
+2022,Thermal wastewater recycling,%,,https://service.taipower.com.tw/csr/,missing
+2023,Thermal wastewater recycling,%,,https://service.taipower.com.tw/csr/,missing
+2024,Thermal wastewater recycling,%,,https://service.taipower.com.tw/csr/,missing
+2025,Thermal wastewater recycling,%,0.81,https://service.taipower.com.tw/csr/,provisional
+2021,Coal ash reuse,%,,https://service.taipower.com.tw/csr/,missing
+2022,Coal ash reuse,%,,https://service.taipower.com.tw/csr/,missing
+2023,Coal ash reuse,%,,https://service.taipower.com.tw/csr/,missing
+2024,Coal ash reuse,%,,https://service.taipower.com.tw/csr/,missing
+2025,Coal ash reuse,%,0.983,https://service.taipower.com.tw/csr/,provisional
+2021,PM intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,PM intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,PM intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,PM intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,PM intensity,kg/GWh,6,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,SOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,SOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,SOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,SOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,SOx intensity,kg/GWh,54,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,NOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,NOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,NOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,NOx intensity,kg/GWh,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,NOx intensity,kg/GWh,150,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Employees / 員工,people,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Employees / 員工,people,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Employees / 員工,people,28213,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Employees / 員工,people,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,Employees / 員工,people,30003,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,New employees,people,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,New employees,people,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,New employees,people,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,New employees,people,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,New employees,people,2328,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Training attendance,person-times,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Training attendance,person-times,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Training attendance,person-times,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,Training attendance,person-times,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,Training attendance,person-times,127503,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Safety training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2022,Safety training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2023,Safety training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2024,Safety training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2025,Safety training attendance,person-times,62000,https://service.taipower.com.tw/csr/,provisional
+2021,Community donations,NTD,,https://service.taipower.com.tw/csr/,missing
+2022,Community donations,NTD,,https://service.taipower.com.tw/csr/,missing
+2023,Community donations,NTD,,https://service.taipower.com.tw/csr/,missing
+2024,Community donations,NTD,,https://service.taipower.com.tw/csr/,missing
+2025,Community donations,NTD,100000000,https://service.taipower.com.tw/csr/,provisional
+2021,Public welfare reach,person-times,,https://service.taipower.com.tw/csr/,missing
+2022,Public welfare reach,person-times,,https://service.taipower.com.tw/csr/,missing
+2023,Public welfare reach,person-times,,https://service.taipower.com.tw/csr/,missing
+2024,Public welfare reach,person-times,,https://service.taipower.com.tw/csr/,missing
+2025,Public welfare reach,person-times,58000,https://service.taipower.com.tw/csr/,provisional
+2021,Customer satisfaction,score,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Customer satisfaction,score,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Customer satisfaction,score,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,Customer satisfaction,score,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,Customer satisfaction,score,96.4,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Government ownership,%,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Government ownership,%,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Government ownership,%,0.9789,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Government ownership,%,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,Government ownership,%,0.9825,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Anti-corruption training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2022,Anti-corruption training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2023,Anti-corruption training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2024,Anti-corruption training attendance,person-times,,https://service.taipower.com.tw/csr/,missing
+2025,Anti-corruption training attendance,person-times,12592,https://service.taipower.com.tw/csr/,provisional
+2021,Smart meter installations,households,,https://service.taipower.com.tw/csr/,missing
+2022,Smart meter installations,households,,https://service.taipower.com.tw/csr/,missing
+2023,Smart meter installations,households,,https://service.taipower.com.tw/csr/,missing
+2024,Smart meter installations,households,,https://service.taipower.com.tw/csr/,missing
+2025,Smart meter installations,households,4107000,https://service.taipower.com.tw/csr/,provisional
+2021,System capacity,MW,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,System capacity,MW,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,System capacity,MW,55439,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,System capacity,MW,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,System capacity,MW,59842,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Own capacity,MW,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Own capacity,MW,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Own capacity,MW,32563,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Own capacity,MW,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,Own capacity,MW,32411,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Customers,households,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Customers,households,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Customers,households,15140000,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Customers,households,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,Customers,households,15571000,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Equipment utilization,%,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Equipment utilization,%,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Equipment utilization,%,0.738,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2024,Equipment utilization,%,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,Equipment utilization,%,0.712,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Revenue,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Revenue,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Revenue,NTD million,781000,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Revenue,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,Revenue,NTD million,951600,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Net income,NTD million,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Net income,NTD million,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Net income,NTD million,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,Net income,NTD million,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,Net income,NTD million,74600,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Assets,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Assets,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Assets,NTD million,2565400,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Assets,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2025,Assets,NTD million,2956900,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Capital,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2022,Capital,NTD million,,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/intro,missing
+2023,Capital,NTD million,479900,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2024,Capital,NTD million,580000,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2025,Capital,NTD million,580000,https://www.taipower.com.tw/mag/Sustainability/2023%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=28 ; https://www.taipower.com.tw/mag/Sustainability/2024%E5%B9%B4%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_2507.pdf#page=7 ; https://service.taipower.com.tw/csr/sustainability/intro,provisional
+2021,Demand response capacity,MW,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Demand response capacity,MW,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Demand response capacity,MW,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,Demand response capacity,MW,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,Demand response capacity,MW,2990,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,Friendly load reductions,events,,https://service.taipower.com.tw/csr/,missing
+2022,Friendly load reductions,events,,https://service.taipower.com.tw/csr/,missing
+2023,Friendly load reductions,events,,https://service.taipower.com.tw/csr/,missing
+2024,Friendly load reductions,events,,https://service.taipower.com.tw/csr/,missing
+2025,Friendly load reductions,events,1813,https://service.taipower.com.tw/csr/,provisional
+2021,Research reports,reports,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2022,Research reports,reports,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2023,Research reports,reports,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2024,Research reports,reports,,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,missing
+2025,Research reports,reports,215,https://service.taipower.com.tw/csr/sustainability/value-chain-and-operational-elements,provisional
+2021,SAIDI,minutes,,,missing
+2022,SAIDI,minutes,,,missing
+2023,SAIDI,minutes,,,missing
+2024,SAIDI,minutes,,,missing
+2025,SAIDI,minutes,,,missing
+2021,SAIFI,times,,,missing
+2022,SAIFI,times,,,missing
+2023,SAIFI,times,,,missing
+2024,SAIFI,times,,,missing
+2025,SAIFI,times,,,missing

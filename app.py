@@ -1,0 +1,241 @@
+"""台電能源轉型儀表板 / Taipower Energy Transition Dashboard."""
+from pathlib import Path
+
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="Taipower Energy Transition", page_icon="⚡", layout="wide")
+
+# ---------- Palette (validated reference slots; light theme locked in config.toml) ----------
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+GRAY, SURFACE, INK, INK_2 = "#c9c9c9", "#ffffff", "#191919", "#666666"
+YEARS = [2021, 2022, 2023, 2024, 2025]
+
+# ---------- Data ----------
+d = pd.read_csv(Path(__file__).with_name("Taipower_Data.csv"))
+d["label"] = d.kpi.str.split(" / ").str[0]
+d["zh"] = d.kpi.str.split(" / ").str[1].fillna("")
+
+GROUPS = {
+    "氣候 Climate": ["Scope 1", "Scope 2", "Scope 3", "Public utility sales emission factor"],
+    "能源 Energy": ["Net generated", "Purchased power", "Own generation", "Renewable", "System capacity",
+                   "Own capacity", "Equipment utilization", "System line loss rate"],
+    "環境 Environment": ["Thermal wastewater", "Coal ash", "PM intensity", "SOx intensity", "NOx intensity"],
+    "社會 Social": ["Employees", "New employees", "Training attendance", "Safety training", "Community donations",
+                   "Public welfare", "Customer satisfaction", "Customers"],
+    "治理 Governance": ["Government ownership", "Anti-corruption"],
+    "電網 Grid": ["Smart meter", "Demand response", "Friendly load", "SAIDI", "SAIFI", "Research reports"],
+    "財務 Finance": ["Revenue", "Net income", "Assets", "Capital"],
+}
+def group_of(k):
+    return next((g for g, keys in GROUPS.items() if any(k.startswith(x) for x in keys)), "其他 Other")
+d["group"] = d.kpi.map(group_of)
+
+LOWER_IS_BETTER = ("Scope", "Public utility sales emission", "System line loss", "PM ", "SOx", "NOx", "SAIDI", "SAIFI")
+
+# Display scaling so axes read in friendly units
+SCALE = {"tCO2e": (1e6, "MtCO2e"), "NTD million": (1e3, "NTD billion"), "NTD": (1e6, "NTD million"),
+         "households": (1e6, "million households"), "%": (0.01, "%")}
+def disp(unit):
+    return SCALE.get(unit, (1, unit))
+def fmt(v, unit):
+    f, u = disp(unit)
+    x = v / f
+    s = f"{x:,.2f}" if abs(x) < 10 else f"{x:,.1f}" if abs(x) < 1000 else f"{x:,.0f}"
+    return f"{s} %" if u == "%" else f"{s} {u}"
+
+# ---------- Styling ----------
+st.markdown(
+    f"""
+    <style>
+      .block-container {{padding-top: 2rem; max-width: 1200px;}}
+      h1 {{font-weight: 700; letter-spacing: -0.02em;}}
+      .sub {{color:{INK_2}; margin-top:-0.6rem; margin-bottom:1.2rem;}}
+      div[data-testid="stMetric"] {{background:#f6f8fb; border:1px solid #e6eaf0; border-radius:12px;
+                                    padding:14px 16px;}}
+      div[data-testid="stMetricLabel"] p {{color:{INK_2}; font-size:0.85rem;}}
+      .note {{color:{INK_2}; font-size:0.82rem;}}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.title("⚡ 台電能源轉型 · Taipower Energy Transition")
+st.markdown('<div class="sub">ESG 指標儀表板 · ESG KPI dashboard, 2021–2025</div>', unsafe_allow_html=True)
+st.warning("暫定歷史資料，尚未獨立查證 · Provisional historical inputs; not independently verified. "
+           "空白代表缺值，不是零 · Blank values are missing, not zero.", icon="⚠️")
+
+def base_chart(df):
+    return alt.Chart(df).properties(height=320)
+
+def style(chart):
+    return (chart.configure_view(strokeWidth=0)
+            .configure_axis(labelColor=INK_2, titleColor=INK_2, gridColor="#ececec", domainColor="#d0d0d0",
+                            tickColor="#d0d0d0", labelFontSize=12, titleFontSize=12, titleFontWeight="normal")
+            .configure_legend(labelColor=INK, titleColor=INK_2, orient="top", labelFontSize=12))
+
+tab_kpi, tab_mix, tab_scn, tab_cov = st.tabs(
+    ["📈 指標趨勢 KPI trends", "🔌 發購電結構 Supply mix", "🎯 減碳情境 Scenario", "🧩 資料完整度 Data coverage"])
+
+# ================= KPI trends =================
+with tab_kpi:
+    c1, c2 = st.columns([1, 2])
+    group = c1.selectbox("類別 Category", list(GROUPS))
+    opts = d[d.group == group].kpi.unique()
+    kpi = c2.selectbox("指標 KPI", opts)
+    a = d[d.kpi == kpi].sort_values("year").copy()
+    unit = a.unit.iloc[0]
+    f, u = disp(unit)
+    have = a.dropna(subset=["value"])
+
+    if have.empty:
+        st.info(f"**{kpi}** 2021–2025 尚無資料 · No data collected yet. 列入資料蒐集計畫 · On the collection plan.")
+    else:
+        last, first = have.iloc[-1], have.iloc[0]
+        m1, m2, m3 = st.columns(3)
+        delta = None
+        if len(have) > 1:
+            ch = (last.value - first.value) / abs(first.value)
+            delta = f"{ch:+.1%} vs {int(first.year)}"
+        m1.metric(f"最新值 Latest ({int(last.year)})", fmt(last.value, unit), delta,
+                  delta_color="inverse" if kpi.startswith(LOWER_IS_BETTER) else "normal")
+        m2.metric("資料年數 Years with data", f"{len(have)} / {len(YEARS)}")
+        missing = [str(y) for y in YEARS if y not in set(have.year)]
+        m3.metric("缺值年份 Missing years", ", ".join(missing) if missing else "—")
+
+        a["shown"] = a.value / f
+        a["year_s"] = a.year.astype(str)
+        a["value_txt"] = [fmt(v, unit) if pd.notna(v) else "缺值 missing" for v in a.value]
+        yfmt = ".1f" if u == "%" else ",.2~f"
+        x = alt.X("year_s:O", title=None, sort=[str(y) for y in YEARS], scale=alt.Scale(domain=[str(y) for y in YEARS]),
+                  axis=alt.Axis(labelAngle=0))
+        y = alt.Y("shown:Q", title=u, scale=alt.Scale(zero=False, padding=24), axis=alt.Axis(format=yfmt, tickCount=5))
+        tip = [alt.Tooltip("year_s:N", title="年 Year"), alt.Tooltip("value_txt:N", title="數值 Value"),
+               alt.Tooltip("status:N", title="狀態 Status")]
+        hover = alt.selection_point(fields=["year_s"], nearest=True, on="pointerover", empty=False)
+        b = base_chart(a)
+        line = b.mark_line(color=BLUE, strokeWidth=2.5).encode(x=x, y=y)
+        pts = b.mark_point(filled=True, color=BLUE, size=150, stroke=SURFACE, strokeWidth=2).encode(
+            x=x, y=y, tooltip=tip).transform_filter("isValid(datum.shown)")
+        rule = b.mark_rule(color="#bbbbbb", strokeDash=[3, 3]).encode(x=x, opacity=alt.condition(hover, alt.value(1), alt.value(0)),
+                                                                     tooltip=tip).add_params(hover)
+        miss = b.mark_text(color="#9a9a9a", fontSize=11, text="缺值 missing").encode(
+            x=x, y=alt.value(300)).transform_filter("!isValid(datum.shown)")
+        lbl = b.mark_text(dy=-16, color=INK, fontSize=12, fontWeight="bold").encode(
+            x=x, y=y, text="value_txt:N").transform_filter(f"datum.year == {int(last.year)}")
+        st.altair_chart(style(rule + line + pts + miss + lbl), width="stretch")
+        if missing:
+            st.markdown(f'<div class="note">線段中斷處代表缺值，未以零或插值補齊 · Gaps are missing years, not zeros or interpolations.</div>',
+                        unsafe_allow_html=True)
+
+    with st.expander("資料表與來源 · Data table & sources"):
+        st.dataframe(a[["year", "kpi", "unit", "value", "status", "source"]], hide_index=True, width="stretch",
+                     column_config={"year": st.column_config.NumberColumn("Year", format="%d"),
+                                    "source": st.column_config.TextColumn("Source", width="large")})
+
+# ================= Supply mix =================
+with tab_mix:
+    mix = d[d.label.isin(["Own generation", "Purchased power"])].dropna(subset=["value"]).copy()
+    mix["series"] = mix.label.map({"Own generation": "自發電 Own generation", "Purchased power": "外購電 Purchased"})
+    mix["order"] = mix.label.map({"Own generation": 0, "Purchased power": 1})
+    tot = mix.groupby("year").value.transform("sum")
+    mix["share"] = mix.value / tot
+    mix["twh"] = mix.value / 1000
+    mix["year_s"] = mix.year.astype(str)
+    mix["seg"] = [f"{t:,.1f} TWh · {s:.0%}" for t, s in zip(mix.twh, mix.share)]
+
+    p = mix[mix.label == "Purchased power"].set_index("year").share
+    k1, k2, k3 = st.columns(3)
+    k1.metric(f"外購電占比 Purchased share ({p.index.max()})", f"{p.iloc[-1]:.1%}",
+              f"{(p.iloc[-1]-p.iloc[0])*100:+.1f} pts vs {p.index.min()}", delta_color="off")
+    k2.metric(f"自發＋外購 Own + purchased ({p.index.max()})", f"{mix[mix.year == p.index.max()].twh.sum():,.1f} TWh")
+    k3.metric("資料年數 Years with data", f"{mix.year.nunique()} / {len(YEARS)}")
+
+    color = alt.Color("series:N", title=None, scale=alt.Scale(domain=["自發電 Own generation", "外購電 Purchased"], range=[BLUE, ORANGE]))
+    mb = alt.Chart(mix).properties(height=260)
+    bars = mb.mark_bar(size=40, stroke=SURFACE, strokeWidth=2, cornerRadius=4).encode(
+        y=alt.Y("year_s:O", title=None, sort="descending"),
+        x=alt.X("twh:Q", title="TWh", stack="zero", axis=alt.Axis(format=",.0f", tickCount=6)),
+        color=color, order=alt.Order("order:Q"),
+        tooltip=[alt.Tooltip("year_s:N", title="年 Year"), alt.Tooltip("series:N", title="類別"),
+                 alt.Tooltip("seg:N", title="數值 Value")])
+    txt = mb.transform_stack(stack="twh", groupby=["year_s"], as_=["x0", "x1"], sort=[alt.SortField("order")]) \
+        .transform_calculate(mid="(datum.x0 + datum.x1) / 2") \
+        .mark_text(color="white", fontSize=12, fontWeight="bold") \
+        .encode(y=alt.Y("year_s:O", sort="descending"), x="mid:Q", text="seg:N")
+    st.altair_chart(style(bars + txt), width="stretch")
+    st.markdown('<div class="note">2021–2022 自發／外購電資料尚待蒐集 · 2021–2022 split not yet collected.</div>',
+                unsafe_allow_html=True)
+
+# ================= Scenario =================
+with tab_scn:
+    s1 = d[d.kpi.str.startswith("Scope 1")].dropna(subset=["value"])
+    base = s1[s1.year == 2025].value.iloc[0]
+    r = st.slider("年減碳率情境 Annual reduction scenario (%)", 0.0, 15.0, 3.0, 0.5) / 100
+    hist = pd.DataFrame({"year": s1.year, "mt": s1.value / 1e6, "kind": "歷史 Historical"})
+    proj = pd.DataFrame({"year": list(range(2025, 2031)),
+                         "mt": [base * (1 - r) ** (y - 2025) / 1e6 for y in range(2025, 2031)],
+                         "kind": "情境 Scenario"})
+    end = proj.mt.iloc[-1]
+    q1, q2, q3 = st.columns(3)
+    q1.metric("2025 基準 Baseline", f"{base/1e6:,.2f} MtCO2e")
+    q2.metric("2030 情境值 Scenario", f"{end:,.2f} MtCO2e", f"{end/(base/1e6)-1:+.1%} vs 2025", delta_color="inverse")
+    q3.metric("2026–2030 累計減量 Cumulative avoided", f"{(base/1e6*5 - proj.mt.iloc[1:].sum()):,.1f} MtCO2e")
+
+    both = pd.concat([hist, proj])
+    both["txt"] = both.mt.map(lambda v: f"{v:,.2f} Mt")
+    XS = alt.Scale(domain=[2021.7, 2030.6], nice=False, zero=False)
+    xq = alt.X("year:Q", title=None, axis=alt.Axis(format="d", tickMinStep=1), scale=XS)
+    yq = alt.Y("mt:Q", title="MtCO2e", scale=alt.Scale(zero=False, padding=28))
+    band = alt.Chart(pd.DataFrame({"x0": [2025], "x1": [2030.6]})).mark_rect(color="#f1f5fb").encode(
+        x=alt.X("x0:Q", scale=XS), x2="x1:Q")
+    band_lbl = alt.Chart(pd.DataFrame({"x": [2027.5], "t": ["示意情境 · Illustrative"]})).mark_text(
+        color=INK_2, fontSize=12, baseline="top", dy=6).encode(x=alt.X("x:Q", scale=XS), y=alt.value(0), text="t:N")
+    sb = alt.Chart(both).properties(height=340)
+    lines = sb.mark_line(color=BLUE, strokeWidth=2.5).encode(
+        x=xq, y=yq, strokeDash=alt.StrokeDash("kind:N", title=None,
+                                             scale=alt.Scale(domain=["歷史 Historical", "情境 Scenario"], range=[[1, 0], [6, 4]]), legend=alt.Legend(symbolType="stroke", symbolStrokeWidth=2.5)))
+    dots = sb.mark_point(filled=True, size=90, color=BLUE, stroke=SURFACE, strokeWidth=2).encode(
+        x=xq, y=yq, tooltip=[alt.Tooltip("year:Q", format="d", title="年 Year"), alt.Tooltip("kind:N", title="類型"),
+                             alt.Tooltip("txt:N", title="排放 Emissions")])
+    endlbl = alt.Chart(proj.tail(1).assign(t=f"{end:,.2f} Mt")).mark_text(
+        align="left", dx=8, color=INK, fontWeight="bold", fontSize=12).encode(x=alt.X("year:Q", scale=XS), y="mt:Q", text="t:N")
+    st.altair_chart(style(band + band_lbl + lines + dots + endlbl), width="stretch")
+    st.markdown('<div class="note">範疇一排放，以 2025 暫定值為基準按固定年減率推估；非預測，亦非官方目標 · '
+                'Scope 1 projected at a constant annual rate from the provisional 2025 value — illustrative, not a forecast '
+                'or an official target. 2021 為缺值 · 2021 missing.</div>', unsafe_allow_html=True)
+
+# ================= Coverage =================
+with tab_cov:
+    cov = d.copy()
+    cov["state"] = cov.value.notna().map({True: "有數值 Has value", False: "缺值 Missing"})
+    cov["year_s"] = cov.year.astype(str)
+    cov["value_txt"] = [fmt(v, u) if pd.notna(v) else "—" for v, u in zip(cov.value, cov.unit)]
+    n_have, n_all = int(cov.value.notna().sum()), len(cov)
+    v1, v2, v3 = st.columns(3)
+    v1.metric(f"資料完整度 Completeness ({n_have}/{n_all} cells)", f"{n_have/n_all:.0%}")
+    v2.metric("完全缺值指標 KPIs with no data", int((cov.groupby("kpi").value.count() == 0).sum()))
+    by_year = cov.groupby("year").value.count()
+    v3.metric(f"資料最多年份 Best-covered year ({by_year.max()} KPIs)", f"{by_year.idxmax()}")
+
+    cov["name"] = cov.label + [f" / {z}" if z else "" for z in cov.zh]
+    heat = alt.Chart().mark_rect(stroke=SURFACE, strokeWidth=2, cornerRadius=3).encode(
+        x=alt.X("year_s:O", title=None, axis=alt.Axis(orient="top", labelAngle=0, labelFontSize=12)),
+        y=alt.Y("name:N", title=None, sort=alt.EncodingSortField("name"), axis=alt.Axis(labelLimit=360, labelFontSize=12)),
+        color=alt.Color("state:N", title=None, scale=alt.Scale(domain=["有數值 Has value", "缺值 Missing"], range=[BLUE, "#e3e7ee"]),
+                        legend=alt.Legend(orient="top", labelLimit=200)),
+        tooltip=[alt.Tooltip("kpi:N", title="指標 KPI"), alt.Tooltip("year_s:N", title="年 Year"),
+                 alt.Tooltip("value_txt:N", title="數值 Value"), alt.Tooltip("status:N", title="狀態 Status")],
+    ).properties(width=alt.Step(64), height=alt.Step(26))
+    heat = alt.FacetChart(data=cov, spec=heat, facet=alt.Facet("group:N", title=None, sort=list(GROUPS),
+                          header=alt.Header(labelAngle=0, labelAlign="left", labelAnchor="start", labelOrient="top",
+                                            labelFontSize=13, labelFontWeight="bold", labelColor=INK)),
+                          columns=1, spacing=14).resolve_scale(y="independent")
+    st.altair_chart(style(heat), width="content")
+    st.markdown('<div class="note">2016–2020 資料與官方目標尚待蒐集 · 2016–2020 data and official targets remain to be collected.</div>',
+                unsafe_allow_html=True)
+
+st.divider()
+st.caption("方法參考 Method reference: Guidehouse ComEd CY2025/CY2026 Evaluation Plans; CY2025 Summary Impact Evaluation Report; "
+           "PA580 memo. Illinois statutory rules are not Taiwan rules.")
