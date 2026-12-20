@@ -62,7 +62,7 @@ st.markdown(
 )
 
 st.title("⚡ 台電能源轉型 · Taipower Energy Transition")
-st.markdown('<div class="sub">Version 2.1 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub">Version 2.2 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
 st.warning("暫定歷史資料，尚未獨立查證 · Provisional historical inputs; not independently verified. "
            "空白代表缺值，不是零 · Blank values are missing, not zero.", icon="⚠️")
 
@@ -300,6 +300,58 @@ with tab_risk:
     matrix=pd.DataFrame([[i*j for j in range(1,6)] for i in range(1,6)],index=range(1,6),columns=range(1,6))
     st.dataframe(matrix.style.background_gradient(cmap="YlOrRd",axis=None))
     st.caption("User-assigned scores, not measured probabilities. / 使用者假設評分，非實測機率。")
+
+    st.divider()
+    st.subheader("TNFD & TCFD / 自然與氣候相關財務揭露")
+    st.caption("Proposed research mapping, not a compliance assessment or verified Taipower disclosure. / 研究架構，非合規認證或已核實台電揭露。")
+    framework = st.radio("Framework / 架構", ["TNFD", "TCFD"], horizontal=True)
+    pillars = pd.DataFrame([
+        ["Governance / 治理","Board oversight, stakeholder and Indigenous engagement / 董事會監督、利害關係人與原住民族參與","Board oversight and management responsibilities / 董事會監督及管理階層責任"],
+        ["Strategy / 策略","Nature dependencies, impacts, risks and opportunities / 自然依賴、衝擊、風險與機會","Physical and transition risks, scenario resilience / 實體與轉型風險、情境韌性"],
+        ["Risk management / 風險管理","Risk and impact identification, prioritization and monitoring / 風險與衝擊辨識、排序與監測","Identify, assess and manage climate risks / 辨識、評估及管理氣候風險"],
+        ["Metrics and targets / 指標與目標","Water, biodiversity, pollution and restoration / 水資源、生物多樣性、污染及復育","GHG emissions, carbon intensity, climate targets / 溫室氣體、碳強度及氣候目標"]
+    ],columns=["Pillar / 支柱","TNFD","TCFD"])
+    st.dataframe(pillars[["Pillar / 支柱",framework]],hide_index=True,width="stretch")
+    if framework == "TNFD":
+        st.markdown("**LEAP — Locate, Evaluate, Assess, Prepare / 定位、評估、分析、準備**")
+        st.dataframe(pd.DataFrame([
+            ["Locate","Map plants, substations and transmission corridors against sensitive ecosystems / 疊合電廠、變電站、輸電線與敏感生態區"],
+            ["Evaluate","Assess freshwater and marine dependencies, land use and pollution impacts / 評估淡水與海洋依賴、土地利用及污染衝擊"],
+            ["Assess","Assess physical, transition and systemic nature risks and opportunities / 評估自然實體、轉型、系統性風險與機會"],
+            ["Prepare","Prioritize mitigation, restoration, targets and disclosure / 規劃減輕衝擊、復育、目標與揭露"]
+        ],columns=["Phase","Proposed action / 建議行動"]),hide_index=True,width="stretch")
+        items = [
+            ("Water scarcity / 缺水","Dependency / 依賴","Cooling water / 冷卻用水","Water withdrawal and basin stress / 取水量與流域水壓力","Water recycling / 水循環","EQ5"),
+            ("Marine ecosystem / 海洋生態","Impact / 衝擊","Thermal discharge / 溫排水","Discharge temperature and biodiversity / 排水溫度與生物多樣性","Ecological monitoring / 生態監測","EQ6"),
+            ("Habitat fragmentation / 棲地破碎","Impact / 衝擊","Transmission corridors / 輸電廊道","Affected habitat area / 受影響棲地面積","Avoid sensitive sites and restore habitats / 避開敏感區與復育","EQ6"),
+            ("Nature restoration / 自然復育","Opportunity / 機會","Site restoration / 場址復育","Restored area / 復育面積","Native habitat restoration / 原生棲地復育","EQ6")]
+        prefixes=("Thermal wastewater","Coal ash","PM intensity","SOx intensity","NOx intensity")
+        st.markdown("[TNFD official recommendations](https://tnfd.global/recommendations-of-the-tnfd/)")
+    else:
+        items = [
+            ("Extreme heat / 極端高溫","Physical / 實體","Peak demand and asset derating / 尖峰負載與設備降載","SAIDI, SAIFI, peak demand / 停電時間、頻率與尖峰負載","Demand response and cooling / 需量反應與降溫","EQ5"),
+            ("Flood and typhoon / 洪水與颱風","Physical / 實體","Asset damage and outages / 設備損壞與停電","Outage duration and repair costs / 停電時間與修復成本","Flood protection and grid hardening / 防洪與電網強韌化","EQ5"),
+            ("Carbon pricing / 碳定價","Transition / 轉型","Carbon-related operating costs / 碳相關營運成本","Scope 1 and carbon price / 範疇一與碳價","Low-carbon generation / 低碳發電","EQ1, EQ3"),
+            ("Clean energy / 潔淨能源","Opportunity / 機會","Efficiency and renewable deployment / 節能與再生能源","Net MWh saved and emissions / 淨節電與排放","Efficiency investment / 節能投資","EQ1, EQ2")]
+        prefixes=("Scope 1","Scope 2","Scope 3","Public utility sales emission","SAIDI","SAIFI","Demand response","Renewable")
+        st.markdown("[TCFD recommendations](https://www.fsb-tcfd.org/recommendations/) · [IFRS S2 climate disclosures](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/)")
+        st.caption("TCFD recommendations are incorporated into IFRS S2; this mapping does not establish IFRS S2 compliance. / TCFD 建議已納入 IFRS S2，本架構不代表符合 IFRS S2。")
+    register = pd.DataFrame(items,columns=["Issue / 議題","Type / 類型","Exposure / 暴露","Proposed KPI / 建議指標","Response / 因應","Policy EQ"])
+    st.dataframe(register,hide_index=True,width="stretch")
+    issue = st.selectbox("Assess issue / 選擇議題",register["Issue / 議題"],key="framework_issue")
+    if register.loc[register["Issue / 議題"]==issue,"Type / 類型"].iloc[0].startswith("Opportunity"):
+        st.info("Opportunity: assess potential benefit and feasibility separately. / 機會應另評估潛在效益及可行性。")
+    else:
+        a,b,c=st.columns(3)
+        likelihood_f=a.slider("Likelihood / 可能性",1,5,3,key="framework_likelihood")
+        severity_f=b.slider("Severity / 嚴重度",1,5,3,key="framework_severity")
+        c.metric("Illustrative priority / 示意優先分數",likelihood_f*severity_f)
+    st.caption("Scores are user assumptions, not measured risk probabilities or financial materiality. / 評分為使用者假設，非實測風險機率或財務重大性。")
+    with st.expander("Related historical evidence / 相關歷史資料"):
+        st.dataframe(d[d.kpi.str.startswith(prefixes)][["year","kpi","unit","value","status","source"]],hide_index=True,width="stretch")
+        st.caption("Related indicators are provisional; site-level exposure, financial impacts and biodiversity data remain unverified. / 相關指標為暫定值，場址暴露、財務衝擊及生物多樣性資料尚待核實。")
+    st.download_button("Download framework register / 下載評估架構",register.to_csv(index=False).encode("utf-8-sig"),framework.lower()+"_register.csv","text/csv")
+
 with tab_carbon:
     st.header("碳盤查 / Carbon inventory")
     carbon=d[d.kpi.str.startswith(("Scope 1","Scope 2","Scope 3"))]
