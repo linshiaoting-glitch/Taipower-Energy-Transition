@@ -62,7 +62,7 @@ st.markdown(
 )
 
 st.title("⚡ 台電能源轉型 · Taipower Energy Transition")
-st.markdown('<div class="sub">Version 2.0 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub">Version 2.1 · 能源政策研究 Energy policy research, 2021–2030</div>', unsafe_allow_html=True)
 st.warning("暫定歷史資料，尚未獨立查證 · Provisional historical inputs; not independently verified. "
            "空白代表缺值，不是零 · Blank values are missing, not zero.", icon="⚠️")
 
@@ -242,19 +242,54 @@ st.caption("方法參考 Method reference: Guidehouse ComEd CY2025/CY2026 Evalua
 
 with tab_policy:
     st.header("政策評估 / Policy evaluation")
-    st.caption("ComEd-inspired illustrative calculator; not official Taipower results. / 示意試算，非官方成果。")
-    gross=st.number_input("年度毛節電 Gross annual savings (MWh)",min_value=0.0,value=1000.0)
-    ntg=st.slider("淨毛比 Net-to-gross",0.0,1.0,0.8)
-    benefit=st.number_input("每 MWh 避免成本 Avoided cost (NTD/MWh)",min_value=0.0,value=3000.0)
-    cost=st.number_input("初始總資源成本 Upfront resource cost (NTD)",min_value=1.0,value=10000000.0)
-    life=st.slider("年限 Lifetime (years)",1,30,10)
-    rate=st.slider("折現率 Discount rate (%)",0.0,15.0,3.0)/100
-    pv=sum(gross*ntg*benefit/(1+rate)**t for t in range(1,life+1))
-    c=st.columns(3)
-    c[0].metric("Net savings / 淨節電 MWh",f"{gross*ntg:,.1f}")
-    c[1].metric("Illustrative NPV / 淨現值 NTD",f"{pv-cost:,.0f}")
-    c[2].metric("Benefit-cost ratio / 效益成本比",f"{pv/cost:.2f}")
-    st.caption("Assumes constant annual savings and avoided cost, no recurring costs. Not a complete TRC or UCT. / 假設年度節電與避免成本固定，未計經常成本。")
+    st.caption("ComEd-inspired evaluation framework adapted to Taiwan; proposed methods, not verified policy impacts. / 參考 ComEd 的評估概念，非已驗證政策成果。")
+    questions = [
+        ("EQ1 — Decarbonization", "減碳有效性", "Scope 1, sales emission factor / 排放量與售電排放係數", "Baseline and target comparison; counterfactual needed for attribution / 基準與目標比較，歸因需反事實", ("Scope 1", "Public utility sales emission"), "Official targets and counterfactual / 官方目標與反事實"),
+        ("EQ2 — Energy Savings", "節能政策成效", "Gross and net MWh; realization rate; NTG / 毛與淨節電量、實現率", "Metering, baseline adjustment and net-to-gross / 電表量測、基準校正與淨毛比", ("Demand response", "System line loss"), "Program-level verified savings and NTG / 方案實測節電與淨毛比"),
+        ("EQ3 — Economic Efficiency", "經濟效率", "PVC, PVB, NPV, BCR / 成本效益現值、淨現值、效益成本比", "Discounted incremental resource costs and avoided costs / 增量資源成本與避免成本折現", ("Revenue", "Net income"), "Incremental program costs and avoided costs / 增量方案成本與避免成本"),
+        ("EQ4 — Energy Equity", "能源公平", "Participation, energy burden and benefit distribution / 參與率、能源負擔及效益分布", "Compare income and regional groups / 所得與地區分組比較", ("Customers", "Customer satisfaction"), "Household income, bills and participation by group / 分組所得、電費及參與資料"),
+        ("EQ5 — Grid Reliability", "供電可靠性", "SAIDI, SAIFI / 停電時間與頻率", "Compare baseline and post-policy reliability, adjust for major events / 前後比較並校正重大事件", ("SAIDI", "SAIFI"), "Outage event records and consistent definitions / 停電事件紀錄與一致定義"),
+        ("EQ6 — Policy Implementation", "政策執行成效", "Milestone completion, participation, budget execution / 里程碑、參與及預算執行", "Logic model, process review and stakeholder interviews / 邏輯模型、流程評估及訪談", ("Smart meter", "Research reports"), "Program milestones, budgets and interviews / 方案里程碑、預算與訪談"),
+    ]
+    st.dataframe(pd.DataFrame([q[:4] for q in questions], columns=["Evaluation Question", "評估面向", "Indicators / 指標", "Method / 方法"]), hide_index=True, width="stretch")
+    selected = st.selectbox("Evaluation question / 選擇評估問題", [q[0] for q in questions])
+    q = next(q for q in questions if q[0] == selected)
+    st.write("**Evidence gap / 待補證據:** " + q[5])
+    evidence = d[d.kpi.str.startswith(q[4])][["year","kpi","unit","value","status","source"]]
+    st.caption("Related historical indicators or proxies only; not causal evaluation results. / 相關歷史指標或代理指標，非因果評估結果。")
+    st.dataframe(evidence, hide_index=True, width="stretch")
+    st.divider()
+    st.subheader("Policy Cost-Benefit Simulator")
+    st.caption("政策成本效益模擬｜單位：新台幣百萬元 / NTD million")
+    st.warning("假設情境試算，並非台電實際政策成本效益。 / Illustrative scenario, not actual Taipower policy costs or benefits.")
+    mode = st.radio("Benefit input / 效益輸入", ["Direct annual benefit / 直接輸入年度效益", "Energy savings / 節電量推估"], horizontal=True)
+    left, right = st.columns(2)
+    upfront = left.number_input("Initial cost / 初始成本 (NTD million)", min_value=0.0, value=100.0)
+    annual_cost = left.number_input("Annual recurring cost / 年度經常成本 (NTD million)", min_value=0.0, value=0.0)
+    life = right.slider("Lifetime / 年限", 1, 30, 10, key="policy_life")
+    rate = right.slider("Discount rate / 折現率 (%)", 0.0, 15.0, 0.0, 0.5, key="policy_rate") / 100
+    if mode.startswith("Direct"):
+        annual_benefit = st.number_input("Annual benefit / 年度效益 (NTD million)", min_value=0.0, value=12.0)
+    else:
+        a,b,c = st.columns(3)
+        gross = a.number_input("Gross savings / 毛節電 (MWh/year)", min_value=0.0, value=5000.0)
+        ntg = b.slider("Net-to-gross / 淨毛比", 0.0, 1.0, 0.8)
+        avoided = c.number_input("Avoided cost / 避免成本 (NTD/MWh)", min_value=0.0, value=3000.0)
+        annual_benefit = gross * ntg * avoided / 1e6
+        st.caption(f"Net savings / 淨節電: {gross*ntg:,.1f} MWh/year")
+    flows = pd.DataFrame([{"Year":t,"PV cost":upfront if t==0 else annual_cost/(1+rate)**t,"PV benefit":0.0 if t==0 else annual_benefit/(1+rate)**t} for t in range(life+1)])
+    pvc = flows["PV cost"].sum()
+    pvb = flows["PV benefit"].sum()
+    npv = pvb-pvc
+    cols = st.columns(4)
+    for col,label,value in zip(cols,["Present Value of Costs 成本現值","Present Value of Benefits 效益現值","Net Present Value 淨現值","Benefit-Cost Ratio 效益成本比"],[f"{pvc:,.2f}",f"{pvb:,.2f}",f"{npv:,.2f}",f"{pvb/pvc:.2f}" if pvc>0 else "N/A"]):
+        col.metric(label,value)
+    flows["Cumulative NPV"] = (flows["PV benefit"]-flows["PV cost"]).cumsum()
+    st.altair_chart(style(alt.Chart(flows).mark_line(point=True,color=BLUE).encode(x=alt.X("Year:Q",axis=alt.Axis(tickMinStep=1)),y=alt.Y("Cumulative NPV:Q",title="NTD million"),tooltip=["Year","Cumulative NPV"]).properties(height=260)),width="stretch")
+    with st.expander("Discounted cash flows / 折現現金流"):
+        st.dataframe(flows,hide_index=True)
+        st.download_button("Download scenario / 下載試算",flows.to_csv(index=False).encode("utf-8-sig"),"policy_scenario.csv","text/csv")
+    st.caption("Year 0 initial cost; constant annual incremental costs and benefits at year-end. No residual value, taxes or unmonetized impacts. Simplified resource-cost model, not a complete TRC or UCT. / 第0年初始成本，年度增量成本效益於年底發生；不含殘值、稅及未貨幣化影響，非完整TRC或UCT。")
 with tab_risk:
     st.header("環境風險 / Environmental risk")
     risk=st.selectbox("Risk / 風險",["Flood / 洪水","Heat / 高溫","Fuel supply / 燃料供應","Water / 水資源","Grid / 電網"])
